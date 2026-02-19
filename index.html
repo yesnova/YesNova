@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YesNova | AI Voice Receptionist for Modern Businesses</title>
+    <meta name="description" content="Stop missing calls. YesNova handles lead qualification, appointment booking, and spam filtering with human-like AI.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for Interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-main {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        /* Testimonial Marquee Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body x-data="{ mobileMenuOpen: false }">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-main rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="mic" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight">YesNova</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-blue-400 transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-blue-400 transition-colors">How It Works</a>
+                <a href="#pricing" class="hover:text-blue-400 transition-colors">Pricing</a>
+                <button class="bg-white text-slate-950 px-6 py-2.5 rounded-full font-bold hover:bg-blue-50 transition-all active:scale-95">
+                    Start Free Trial
+                </button>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-slate-950 border-b border-white/10 px-6 py-8 space-y-4">
+            <a href="#features" @click="mobileMenuOpen = false" class="block text-lg">Features</a>
+            <a href="#how-it-works" @click="mobileMenuOpen = false" class="block text-lg">How It Works</a>
+            <a href="#pricing" @click="mobileMenuOpen = false" class="block text-lg">Pricing</a>
+            <button class="w-full bg-gradient-main text-white py-4 rounded-xl font-bold">Start Free Trial</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-blue-400 text-sm font-semibold mb-8">
+                <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
+                Always missing calls? YesNova is your help.
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                Your 24/7 AI Voice <br>
+                <span class="text-gradient">Receptionist</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                YesNova answers your business calls, filters spam, qualifies leads, and books appointments directly into your calendar. Never lose a deal to voicemail again.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="w-full sm:w-auto px-10 py-4 bg-gradient-main rounded-full font-bold text-lg shadow-xl shadow-blue-500/25 hover:scale-105 transition-transform">
+                    Start Free Trial
+                </button>
+                <button class="w-full sm:w-auto px-10 py-4 glass rounded-full font-bold text-lg hover:bg-white/10 transition-all">
+                    Book a Demo
+                </button>
+            </div>
+            
+            <!-- Dashboard Preview -->
+            <div class="mt-20 relative">
+                <div class="glass rounded-2xl p-4 md:p-8 max-w-5xl mx-auto shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=2000" alt="Dashboard" class="rounded-xl opacity-80 border border-white/10">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="glass p-6 rounded-2xl flex items-center gap-4 animate-bounce">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="phone-incoming" class="text-green-400"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm text-slate-400 font-medium">New Appointment</p>
+                                <p class="font-bold">John Doe booked a consultation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="py-24 border-t border-white/5 bg-slate-950/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Traditional Receptionists are <span class="text-red-400">Expensive & Limited</span></h2>
+                    <p class="text-slate-400 text-lg mb-8 leading-relaxed">
+                        Hiring humans for 24/7 coverage costs thousands. Traditional IVR "Press 1" menus annoy customers. Meanwhile, 60% of customers hang up if they reach voicemail.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="x-circle" class="text-red-500 mt-1"></i>
+                            <p class="text-slate-300">Missing calls after hours or during meetings.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="x-circle" class="text-red-500 mt-1"></i>
+                            <p class="text-slate-300">Wasting time on telemarketers and spam calls.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 blur-3xl"></div>
+                    <h2 class="text-4xl font-bold mb-6">YesNova is the <span class="text-blue-400">Future</span></h2>
+                    <p class="text-slate-400 text-lg mb-8">
+                        Our AI understands context, sounds human, and works 24/7 for a fraction of the cost. It filters the noise and only brings you the revenue.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 text-green-400">
+                            <i data-lucide="check-circle-2" class="mt-1"></i>
+                            <p class="text-slate-300 font-medium">100% Spam Protection – No more robocalls.</p>
+                        </div>
+                        <div class="flex items-start gap-4 text-green-400">
+                            <i data-lucide="check-circle-2" class="mt-1"></i>
+                            <p class="text-slate-300 font-medium">Instant Booking via Google/Outlook Calendar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Superpowers for Your Business</h2>
+            <p class="text-slate-400">Everything you need to automate your front-desk.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="zap" class="text-yellow-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">AI Voice Receptionist</h3>
+                <p class="text-slate-400 leading-relaxed">Natural-sounding AI that speaks 50+ languages and never takes a sick day.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="shield-check" class="text-blue-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">Spam Filtering</h3>
+                <p class="text-slate-400 leading-relaxed">Our intelligence engine identifies and hangs up on 99.9% of telemarketers automatically.</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="calendar" class="text-purple-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">Appointment Booking</h3>
+                <p class="text-slate-400 leading-relaxed">Synced with your calendar to book, reschedule, or cancel meetings on the fly.</p>
+            </div>
+            <!-- Feature 4 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="database" class="text-emerald-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">CRM Integration</h3>
+                <p class="text-slate-400 leading-relaxed">Instantly push lead data to HubSpot, Salesforce, or your favorite CRM via Zapier.</p>
+            </div>
+            <!-- Feature 5 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="bar-chart-3" class="text-pink-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">Smart Analytics</h3>
+                <p class="text-slate-400 leading-relaxed">Get detailed call transcripts and sentiment analysis for every single interaction.</p>
+            </div>
+            <!-- Feature 6 -->
+            <div class="glass glass-hover p-8 rounded-2xl">
+                <i data-lucide="message-square" class="text-indigo-400 mb-6 w-10 h-10"></i>
+                <h3 class="text-xl font-bold mb-3">Lead Qualification</h3>
+                <p class="text-slate-400 leading-relaxed">Set custom rules to ask callers specific questions before transferring them to you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="py-24 bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Three Steps to Freedom</h2>
+            <div class="grid md:grid-cols-3 gap-12 relative">
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:border-blue-500 transition-colors">
+                        <span class="text-3xl font-bold text-blue-500">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Connect Your Number</h3>
+                    <p class="text-slate-400">Port your existing number or get a new one in seconds. Works with any VoIP or landline.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:border-purple-500 transition-colors">
+                        <span class="text-3xl font-bold text-purple-500">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Customize AI Rules</h3>
+                    <p class="text-slate-400">Tell YesNova how to answer, what questions to ask, and when to book meetings.</p>
+                </div>
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:border-emerald-500 transition-colors">
+                        <span class="text-3xl font-bold text-emerald-500">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Start Closing Deals</h3>
+                    <p class="text-slate-400">Go live instantly. YesNova handles the calls while you focus on doing what you love.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 overflow-hidden">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold">Trusted by Business Owners</h2>
+        </div>
+        <div class="animate-marquee space-x-6">
+            <!-- Testimonial 1 -->
+            <div class="glass p-8 rounded-2xl w-[400px]">
+                <div class="flex gap-1 text-yellow-500 mb-4">
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                </div>
+                <p class="text-slate-300 mb-6 italic">"YesNova saved my plumbing business. I was losing 3-4 jobs a day because I couldn't answer the phone while under a sink. Now, it's all automated."</p>
+                <p class="font-bold">Mike Harrison</p>
+                <p class="text-sm text-slate-500">Master Plumber</p>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="glass p-8 rounded-2xl w-[400px]">
+                <div class="flex gap-1 text-yellow-500 mb-4">
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                </div>
+                <p class="text-slate-300 mb-6 italic">"The lead qualification is brilliant. I only talk to clients who are actually ready to hire a lawyer. It filters out all the time-wasters."</p>
+                <p class="font-bold">Sarah Chen</p>
+                <p class="text-sm text-slate-500">Chen Law Group</p>
+            </div>
+            <!-- Duplicate for infinite scroll -->
+            <div class="glass p-8 rounded-2xl w-[400px]">
+                <div class="flex gap-1 text-yellow-500 mb-4">
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                </div>
+                <p class="text-slate-300 mb-6 italic">"The spam filter alone is worth the price. I went from 10 telemarketing calls a day to zero. My phone only rings when it's money."</p>
+                <p class="font-bold">David Miller</p>
+                <p class="text-sm text-slate-500">Agency Owner</p>
+            </div>
+            <div class="glass p-8 rounded-2xl w-[400px]">
+                <div class="flex gap-1 text-yellow-500 mb-4">
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                    <i data-lucide="star" class="fill-current w-4 h-4"></i>
+                </div>
+                <p class="text-slate-300 mb-6 italic">"Integration was seamless with our clinic software. Patients love that they can book appointments on Sunday evenings."</p>
+                <p class="font-bold">Dr. Elena Rodriguez</p>
+                <p class="text-sm text-slate-500">Wellness Clinic</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
+            <p class="text-slate-400">Scale your communication as you grow.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Starter -->
+            <div class="glass p-8 rounded-3xl border-white/5 hover:border-blue-500/50 transition-all group">
+                <h3 class="text-xl font-bold mb-2">Starter</h3>
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-extrabold">$49</span>
+                    <span class="text-slate-500">/mo</span>
+                </div>
+                <ul class="space-y-4 mb-8 text-slate-400">
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> 100 Call Minutes</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> Basic Lead Capture</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> Email Notifications</li>
+                    <li class="flex items-center gap-3 opacity-50"><i data-lucide="x" class="text-slate-600 w-5 h-5"></i> CRM Sync</li>
+                </ul>
+                <button class="w-full py-3 rounded-xl border border-white/10 font-bold group-hover:bg-white group-hover:text-black transition-all">Get Started</button>
+            </div>
+            <!-- Pro -->
+            <div class="glass p-8 rounded-3xl border-blue-500 bg-blue-500/5 scale-105 relative">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Most Popular</div>
+                <h3 class="text-xl font-bold mb-2">Pro</h3>
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-extrabold">$149</span>
+                    <span class="text-slate-500">/mo</span>
+                </div>
+                <ul class="space-y-4 mb-8 text-slate-300">
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> 500 Call Minutes</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> Live Calendar Booking</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> CRM & Zapier Integration</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-blue-500 w-5 h-5"></i> Custom AI Voice Clones</li>
+                </ul>
+                <button class="w-full py-3 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-600 transition-all">Start Free Trial</button>
+            </div>
+            <!-- Enterprise -->
+            <div class="glass p-8 rounded-3xl border-white/5 hover:border-purple-500/50 transition-all group">
+                <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                <div class="flex items-baseline gap-1 mb-6">
+                    <span class="text-4xl font-extrabold">Custom</span>
+                </div>
+                <ul class="space-y-4 mb-8 text-slate-400">
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-purple-500 w-5 h-5"></i> Unlimited Minutes</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-purple-500 w-5 h-5"></i> White-label Option</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-purple-500 w-5 h-5"></i> Dedicated Manager</li>
+                    <li class="flex items-center gap-3"><i data-lucide="check" class="text-purple-500 w-5 h-5"></i> On-site Setup</li>
+                </ul>
+                <button class="w-full py-3 rounded-xl border border-white/10 font-bold group-hover:bg-purple-600 group-hover:text-white transition-all">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 max-w-3xl mx-auto px-6" x-data="{ selected: null }">
+        <h2 class="text-4xl font-bold text-center mb-16">Common Questions</h2>
+        <div class="space-y-4">
+            <template x-for="(faq, index) in [
+                {q: 'Is this a real human voice?', a: 'YesNova uses cutting-edge neural synthesis that is virtually indistinguishable from a human. Most callers never realize they are speaking to an AI.'},
+                {q: 'Can I customize the greeting?', a: 'Absolutely. You can provide a script, upload your own voice clone, or let our AI generate a professional persona for you.'},
+                {q: 'Can it transfer calls to me?', a: 'Yes. You can set rules so that after qualifying a lead, the AI can live-transfer the caller to your personal mobile or office phone.'},
+                {q: 'What languages are supported?', a: 'We currently support over 50 languages including English, Spanish, French, German, Mandarin, and more.'},
+                {q: 'How fast can I go live?', a: 'You can be set up in under 5 minutes. Simply connect your number, pick a voice, and you are ready to receive calls.'}
+            ]">
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button @click="selected !== index ? selected = index : selected = null" class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors">
+                        <span class="font-bold text-lg" x-text="faq.q"></span>
+                        <i data-lucide="chevron-down" class="transition-transform duration-300" :class="selected === index ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="selected === index" x-collapse class="px-8 pb-6 text-slate-400 leading-relaxed" x-text="faq.a"></div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-24 px-6">
+        <div class="max-w-5xl mx-auto glass-hover bg-gradient-main rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-8 relative z-10">Stop Missing Calls. <br>Start Closing Deals.</h2>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+                <button class="px-10 py-5 bg-white text-blue-600 rounded-full font-bold text-xl hover:shadow-2xl hover:scale-105 transition-all">Start Free Trial Now</button>
+                <button class="px-10 py-5 bg-black/20 text-white border border-white/20 rounded-full font-bold text-xl hover:bg-black/30 transition-all">Talk to an Expert</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer class="py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 mb-20">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8">Get in touch</h2>
+                    <form class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                            <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                        </div>
+                        <input type="text" placeholder="Company Name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors">
+                        <textarea placeholder="How can we help?" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition-colors"></textarea>
+                        <button class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-xl transition-all">Send Message</button>
+                    </form>
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-6">
+                            <div class="w-10 h-10 bg-gradient-main rounded-xl flex items-center justify-center">
+                                <i data-lucide="mic" class="text-white w-6 h-6"></i>
+                            </div>
+                            <span class="text-2xl font-bold tracking-tight">YesNova</span>
+                        </div>
+                        <p class="text-slate-400 text-lg mb-8 max-w-sm">
+                            Revolutionizing business communication with human-like AI receptionists that work 24/7.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="p-3 glass rounded-full hover:text-blue-400 transition-colors"><i data-lucide="twitter"></i></a>
+                            <a href="#" class="p-3 glass rounded-full hover:text-blue-400 transition-colors"><i data-lucide="linkedin"></i></a>
+                            <a href="#" class="p-3 glass rounded-full hover:text-blue-400 transition-colors"><i data-lucide="instagram"></i></a>
+                            <a href="#" class="p-3 glass rounded-full hover:text-blue-400 transition-colors"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-slate-500 text-sm mt-12">
+                        &copy; 2024 YesNova AI. All rights reserved. <br>
+                        Support: hello@yesnova.ai
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div x-data="{ open: false }" class="fixed bottom-8 right-8 z-[100]">
+        <!-- Chat Bubble -->
+        <button @click="open = !open" class="w-16 h-16 bg-gradient-main rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95">
+            <i data-lucide="message-circle" x-show="!open" class="text-white w-8 h-8"></i>
+            <i data-lucide="x" x-show="open" class="text-white w-8 h-8"></i>
+        </button>
+
+        <!-- Chat Window -->
+        <div x-show="open" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-10 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100" class="absolute bottom-20 right-0 w-80 md:w-96 glass rounded-3xl overflow-hidden shadow-2xl border-white/20">
+            <div class="bg-gradient-main p-6 text-white font-bold">
+                YesNova Assistant
+                <p class="text-xs font-normal opacity-80">Online | Average response: 1 min</p>
+            </div>
+            <div class="h-80 p-6 overflow-y-auto space-y-4 bg-slate-900">
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold">YN</div>
+                    <div class="bg-white/5 p-3 rounded-2xl rounded-tl-none text-sm border border-white/10">
+                        Hello! I'm the YesNova AI. How can I help you automate your business calls today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-900 border-t border-white/10">
+                <div class="relative">
+                    <input type="text" placeholder="Type a message..." class="w-full bg-white/5 border border-white/10 rounded-full px-4 py-3 pr-12 text-sm focus:outline-none focus:border-blue-500">
+                    <button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-blue-500">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
